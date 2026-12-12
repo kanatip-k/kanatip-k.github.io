@@ -64,9 +64,25 @@
   "iot-weather-station": {
     "images": [
       {
+        "src": "/projects/iot-weather-station/demo-dashboard.png",
+        "caption": "Weather and air quality dashboard with synthetic readings sent through the local API and stored in MongoDB.",
+        "captionTh": "หน้าเว็บสภาพอากาศและค่าฝุ่น ใช้ข้อมูลจำลองที่ส่งผ่าน API บนเครื่องและบันทึกใน MongoDB",
+        "demoData": true
+      },
+      {
         "src": "/projects/iot-weather-station/screen-2026-11-07.png",
         "caption": "Original Weather and Air Quality frontend with synthetic browser API fixtures; no physical sensors or MQTT connection.",
         "captionTh": "หน้าเว็บสถานีอากาศต้นฉบับ ใช้ข้อมูลจำลองสำหรับแสดงหน้าจอ ยังไม่ได้เชื่อมเซนเซอร์จริงหรือ MQTT",
+        "demoData": true
+      }
+    ]
+  },
+  "dorm": {
+    "images": [
+      {
+        "src": "/projects/dorm/demo-room.png",
+        "caption": "Room view in Expo Web with synthetic resident data served by the local API.",
+        "captionTh": "หน้าห้องพักบน Expo Web ใช้ข้อมูลผู้พักสมมติจาก API บนเครื่อง",
         "demoData": true
       }
     ]

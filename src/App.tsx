@@ -75,7 +75,7 @@ export default function App(){
   useEffect(()=>{if(lightbox)dialog.current?.showModal();else dialog.current?.close()},[lightbox]);
   const nav=[['work',c.work],['about',c.about],['education',c.education],['skills',c.skills],['contact',c.contact]];
   const gallery=project?images[project.id]?.images||[]:[];
-  const featured=['landslide-iot-monitor','foundation-ontology-mcp','emoji-tarot'].map(id=>projects.find(p=>p.id===id)!).filter(Boolean);
+  const featured=['dorm','project-mongodb','iot-weather-station'].map(id=>projects.find(p=>p.id===id)!).filter(Boolean);
   const categories=[...new Set(projects.map(p=>p.category))];const technologies=[...new Set(projects.flatMap(p=>p.technologies))].sort();
   const filtered=projects.filter(p=>(category==='all'||p.category===category)&&(tech==='all'||p.technologies.includes(tech))&&`${p.title} ${first(p.description,lang)} ${p.technologies.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
   const section=(kicker:string,title:string,intro?:string)=><div className="section-heading"><span className="eyebrow accent">{kicker}</span><h2>{title}</h2>{intro&&<p>{intro}</p>}</div>;

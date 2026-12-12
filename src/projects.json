@@ -13,8 +13,7 @@
     "githubUrl": "https://github.com/kanatip-k/foundation-ontology-mcp",
     "demoUrl": null,
     "projectStatus": "Prototype / see README for validation limits",
-    "featured": true,
-    "featuredOrder": 2,
+    "featured": false,
     "visibility": "public",
     "isFork": false,
     "slug": "foundation-ontology-mcp",
@@ -196,12 +195,12 @@
     "isFork": false,
     "slug": "navisworks-mcp",
     "description": {
-      "en": "A system for reading Navisworks model data and making it searchable through a web interface and AI-accessible tools.",
-      "th": "ระบบอ่านข้อมูลจาก Navisworks แล้วเปิดให้ค้นหา ดูรายการ และจัดกลุ่มข้อมูลอาคารผ่านเว็บหรือเครื่องมือ AI"
+      "en": "A Navisworks MCP component for reading building-model data, with a local prototype that turns model quantities into a bill of quantities (BOQ).",
+      "th": "ส่วนอ่านข้อมูลโมเดลอาคารจาก Navisworks ผ่าน MCP พร้อมต้นแบบที่ทดลองจัดข้อมูลจากโมเดลเป็นตารางรายการปริมาณงาน (BOQ)"
     },
     "overview": {
-      "en": "A building model contains more than a 3D view: its elements can carry types, materials, work classifications and quantities. This project combines a Navisworks exporter, a C# service and a Python web application so that information can be listed, searched and grouped. It also includes prototype bill-of-quantities (BOQ) workflows, which organize work items and their quantities. MCP tools let an AI application request information from the system. This does not remove the need for a compatible extraction environment, complete model properties and reviewed calculation rules.",
-      "th": "โมเดลอาคารไม่ได้มีเฉพาะภาพสามมิติ แต่มีข้อมูลของชิ้นส่วน เช่น ผนัง ประตู ประเภทงาน และปริมาณ โปรเจกต์นี้มีส่วนส่งออกข้อมูลจาก Navisworks ส่วนบริการที่เขียนด้วย C# และส่วนเว็บที่ใช้ Python เพื่อให้เรียกดูข้อมูลเหล่านั้นได้สะดวกขึ้น ภายในมีการจัดกลุ่มตามรหัสงาน การค้นหา และงานทดลองสรุปรายการปริมาณหรือ BOQ ซึ่งเป็นตารางรายการงานและจำนวนที่เกี่ยวข้อง เครื่องมือ MCP ช่วยให้แอป AI ขอข้อมูลจากระบบได้ แต่การคำนวณและข้อมูลที่ใช้ยังต้องเป็นไปตามกฎของโปรแกรมและความครบถ้วนของโมเดล"
+      "en": "Navisworks MCP makes building-model data available for search and review. In a separate local prototype, a Navisworks exporter passes data through MCP to SQLite. A rule-based workflow groups work items, flags issues for review and exports CSV, JSON and an audit report.",
+      "th": "Navisworks MCP เปิดให้ค้นและตรวจข้อมูลจากโมเดลอาคาร ในต้นแบบที่รันแยกบนเครื่อง ตัวส่งออกจาก Navisworks ส่งข้อมูลผ่าน MCP มาเก็บใน SQLite จากนั้นโปรแกรมใช้กฎจัดรายการปริมาณงาน แจ้งจุดที่ควรตรวจ และส่งออก CSV, JSON กับรายงานสำหรับตรวจย้อนหลัง"
     },
     "problem": {
       "en": "Model information is difficult to query, classify and audit outside the authoring tool. The source separates extraction, indexed retrieval and rule-based BOQ calculations.",
@@ -286,13 +285,21 @@
           "en": "Source snapshot and test files inspected; no successful C# build or live model extraction was verified during migration.",
           "th": "ตรวจโค้ดและไฟล์ทดสอบแล้ว ยังไม่ได้ทดสอบสร้างโปรแกรม C# หรืออ่านโมเดลจริงในรอบนำขึ้น GitHub"
         }
+      },
+      {
+        "name": "Local Gatehouse workflow",
+        "status": "passed",
+        "detail": {
+          "en": "Verified export, MCP transfer, SQLite storage, rule-based BOQ, issue reporting and CSV export with the Autodesk sample model.",
+          "th": "ทดสอบส่งออกโมเดล ส่งข้อมูลผ่าน MCP บันทึกใน SQLite จัด BOQ ตามกฎ แจ้งจุดที่ควรตรวจ และส่งออก CSV ด้วยโมเดลตัวอย่าง Autodesk"
+        }
       }
     ],
     "challenges": [],
     "results": [
       {
-        "th": "มีหน้าเว็บสำหรับค้นและจัดกลุ่มข้อมูลอาคาร รวมถึงโค้ดสำหรับจัดรายการปริมาณงานและส่งออกไฟล์ CSV/JSON",
-        "en": "The project includes a building-data search interface and code for grouping quantities and exporting CSV/JSON files."
+        "en": "The local Autodesk Gatehouse demo read 1,946 model elements and produced 231 BOQ lines. It flagged issues for review and exported a CSV.",
+        "th": "เดโมบนเครื่องที่ใช้โมเดลตัวอย่าง Autodesk Gatehouse อ่านชิ้นส่วนได้ 1,946 ชิ้น จัดได้ 231 รายการ BOQ พร้อมแจ้งจุดที่ควรตรวจและส่งออก CSV"
       }
     ],
     "limitations": [
@@ -305,8 +312,8 @@
         "th": "ราคาในตัวอย่างเป็นข้อมูลสมมติ ไม่ใช่ราคากลางหรือราคาที่ใช้เสนอจริง"
       },
       {
-        "en": "Provider-backed agent behavior and model extraction are not runtime-verified.",
-        "th": "ยังไม่ได้ทดสอบการอ่านโมเดลจริงและส่วนที่เรียกบริการ AI ในรอบจัดทำพอร์ต"
+        "en": "Results apply to the local Gatehouse prototype. The public repository documents the Navisworks MCP component; the gallery shows its earlier frontend fixture. Provider-backed AI was outside the demo test.",
+        "th": "ผลนี้มาจากต้นแบบ Gatehouse ที่รันบนเครื่อง ส่วน repo สาธารณะเป็นส่วน Navisworks MCP และภาพในแกลเลอรีเป็นหน้าเว็บเดิมที่ใช้ข้อมูลจำลอง การทดสอบเดโมรอบนี้ไม่ได้ครอบคลุมการเรียกบริการ AI"
       }
     ],
     "future": [
@@ -356,8 +363,8 @@
       }
     ],
     "evidenceNote": {
-      "en": "Based on inspected source and recorded migration results; screenshots and additional runtime evidence are supplied separately.",
-      "th": "อ้าง source ที่ตรวจและผล migration ที่บันทึกไว้ ส่วน screenshot และหลักฐาน runtime เพิ่มเติมแยกต่างหาก"
+      "en": "Source review and a separate local demo support the results above. Gallery captions describe the evidence shown.",
+      "th": "ผลด้านบนอ้างจากการตรวจโค้ดและเดโมที่รันบนเครื่อง คำบรรยายแต่ละภาพระบุสิ่งที่ทดสอบไว้"
     },
     "dateInfo": {
       "from": "2026-09-02",
@@ -380,8 +387,7 @@
     "githubUrl": "https://github.com/kanatip-k/landslide-iot-monitor",
     "demoUrl": null,
     "projectStatus": "Prototype / see README for validation limits",
-    "featured": true,
-    "featuredOrder": 3,
+    "featured": false,
     "visibility": "public",
     "isFork": false,
     "slug": "landslide-iot-monitor",
@@ -743,17 +749,17 @@
     "githubUrl": "https://github.com/kanatip-k/iot-weather-station",
     "demoUrl": null,
     "projectStatus": "Prototype / see README for validation limits",
-    "featured": false,
+    "featured": true,
     "visibility": "public",
     "isFork": false,
     "slug": "iot-weather-station",
     "description": {
-      "en": "A prototype for collecting temperature, humidity and PM2.5 readings and presenting them on the web.",
-      "th": "ระบบต้นแบบรับค่าอุณหภูมิ ความชื้น และ PM2.5 จากสถานีวัด แล้วนำมาแสดงบนหน้าเว็บ"
+      "en": "A dashboard for temperature, humidity and airborne particles, tested with simulated readings through a local API.",
+      "th": "หน้าเว็บแสดงอุณหภูมิ ความชื้น และค่าฝุ่น ทดสอบด้วยข้อมูลจำลองที่ส่งผ่าน API บนเครื่อง"
     },
     "overview": {
-      "en": "This project connects ESP32 firmware to a data collector and dashboard. The board publishes readings over MQTT; the collector saves them to MongoDB; FastAPI provides the latest values and history for each station. Separating these responsibilities makes it easier to trace a missing reading back to the device, messaging, storage or API layer. The example particulate-matter conversion still needs to be adapted and calibrated for the actual sensor, so it is not presented as a calibrated measurement system.",
-      "th": "งานนี้เชื่อมโค้ดบนบอร์ด ESP32 เข้ากับบริการรับข้อมูลและหน้า Dashboard บอร์ดส่งค่าผ่าน MQTT ตัว Collector รับข้อความไปบันทึกใน MongoDB จากนั้น FastAPI เปิดให้หน้าเว็บขอค่าล่าสุดและประวัติของแต่ละสถานีได้ การแยกหน้าที่แบบนี้ช่วยให้เห็นว่าเมื่อข้อมูลไม่ขึ้นบนจอควรเริ่มตรวจที่บอร์ด การส่งข้อความ การจัดเก็บ หรือ API ส่วนค่าฝุ่นในตัวอย่างยังต้องปรับวิธีแปลงตามเซนเซอร์ที่ใช้จริง จึงยังไม่อ้างว่าเป็นค่าที่สอบเทียบแล้ว"
+      "en": "The local demo served the dashboard through Nginx. An HTTP simulator sent readings to FastAPI, which stored them in MongoDB for the dashboard to display. The project also includes an ESP32/MQTT path for sensor data.",
+      "th": "เดโมบนเครื่องเปิดหน้าเว็บผ่าน Nginx และใช้ตัวจำลองส่งค่าผ่าน HTTP ไปที่ FastAPI เพื่อบันทึกใน MongoDB ก่อนนำมาแสดงบนหน้าเว็บ ตัวโครงการมีเส้นทาง ESP32/MQTT สำหรับข้อมูลจากเซนเซอร์ด้วย"
     },
     "problem": {
       "en": "Measurements from a device need reliable transport, validation and a queryable history that a browser can display.",
@@ -827,13 +833,21 @@
           "en": "Configuration check passed; hardware, calibration and end-to-end messaging are not verified.",
           "th": "ตรวจไฟล์ตั้งค่าผ่าน ยังไม่ได้ปรับเทียบเซนเซอร์หรือทดสอบรับส่งข้อมูลกับอุปกรณ์จริงครบทั้งระบบ"
         }
+      },
+      {
+        "name": "Local HTTP simulator to dashboard",
+        "status": "passed",
+        "detail": {
+          "en": "Verified synthetic readings through Nginx, FastAPI and MongoDB and compared the displayed values with the API and database.",
+          "th": "ส่งค่าจำลองผ่าน Nginx, FastAPI และ MongoDB แล้วตรวจว่าค่าที่หน้าเว็บตรงกับ API และฐานข้อมูล"
+        }
       }
     ],
     "challenges": [],
     "results": [
       {
-        "th": "มีหน้าเว็บแสดงอุณหภูมิ ความชื้น และ PM2.5 พร้อมกราฟย้อนหลังและสถานะสถานี ภาพตัวอย่างใช้ข้อมูลจำลอง",
-        "en": "The web page displays temperature, humidity, PM2.5, history charts and station status. The screenshot uses simulated readings."
+        "en": "Simulated PM1, PM2.5 and PM10 values of 12.0, 31.5 and 45.8 µg/m³ matched in the dashboard, API and MongoDB.",
+        "th": "ค่า PM1, PM2.5 และ PM10 จำลองที่ 12.0, 31.5 และ 45.8 µg/m³ ตรงกันทั้งบนหน้าเว็บ ใน API และใน MongoDB"
       }
     ],
     "limitations": [
@@ -844,6 +858,10 @@
       {
         "en": "Anonymous MQTT and missing production authentication require review.",
         "th": "MQTT ในตัวอย่างเปิดให้เชื่อมต่อโดยไม่ระบุตัวตน ต้องเพิ่มการยืนยันตัวตนก่อนเปิดใช้งานจริง"
+      },
+      {
+        "en": "The local demo covered HTTP ingestion. Physical sensors, calibration and the MQTT path remain untested.",
+        "th": "เดโมบนเครื่องทดสอบการรับข้อมูลผ่าน HTTP ส่วนเซนเซอร์จริง การสอบเทียบ และเส้นทาง MQTT ยังไม่ได้ทดสอบ"
       }
     ],
     "future": [
@@ -883,8 +901,8 @@
       }
     ],
     "evidenceNote": {
-      "en": "Based on inspected source and recorded migration results; screenshots and additional runtime evidence are supplied separately.",
-      "th": "อ้าง source ที่ตรวจและผล migration ที่บันทึกไว้ ส่วน screenshot และหลักฐาน runtime เพิ่มเติมแยกต่างหาก"
+      "en": "Source review and a separate local demo support the results above. Gallery captions describe the evidence shown.",
+      "th": "ผลด้านบนอ้างจากการตรวจโค้ดและเดโมที่รันบนเครื่อง คำบรรยายแต่ละภาพระบุสิ่งที่ทดสอบไว้"
     },
     "dateInfo": {
       "from": "2026-09-03",
@@ -1279,18 +1297,18 @@
     "githubUrl": "https://github.com/kanatip-k/dorm",
     "demoUrl": null,
     "projectStatus": "New application addition is in an unmerged draft PR",
-    "featured": false,
+    "featured": true,
     "visibility": "public",
     "isFork": false,
     "reviewUrl": "https://github.com/kanatip-k/dorm/pull/1",
     "slug": "dorm",
     "description": {
-      "en": "A mobile prototype for managing dormitory residents, rooms and change history.",
-      "th": "แอปมือถือสำหรับดูและจัดการข้อมูลผู้พัก ห้องพัก และประวัติการเปลี่ยนแปลงของหอพัก"
+      "en": "A React Native and Expo prototype for managing residents and rooms, tested in Chrome with synthetic records.",
+      "th": "ต้นแบบ React Native และ Expo สำหรับจัดการผู้พักและห้องพัก ทดสอบผ่าน Chrome ด้วยข้อมูลสมมติ"
     },
     "overview": {
-      "en": "The React Native and Expo app separates login, resident lists, record editing, room views and history into screens. Those screens call defined API services to retrieve or save data. The published addition excludes the original resident database and provides an empty example instead. The application code remains in the dorm draft PR. Android JS/Hermes export passed, but actual device execution and complete backend integration have not been verified.",
-      "th": "แอปใช้ React Native และ Expo แบ่งหน้าจอสำหรับเข้าสู่ระบบ ดูรายการผู้พัก เพิ่มหรือแก้ไขข้อมูล ดูห้องพัก และดูประวัติ เมื่อผู้ใช้ทำรายการ หน้าจอจะเรียก API เพื่อขอหรือบันทึกข้อมูลผ่านบริการที่กำหนดไว้ สำเนาที่นำมาแสดงไม่รวมฐานข้อมูลผู้พักจริง และมีตัวอย่างฐานข้อมูลว่างให้เริ่มต้น โค้ดส่วนนี้อยู่ใน draft PR ของ Repository dorm การสร้าง Android JS/Hermes bundle ผ่านแล้ว แต่ยังไม่ได้ยืนยันการรันบนมือถือจริงหรือการเชื่อมกับ Backend ครบทุกหน้าจอ"
+      "en": "The Expo app includes screens for resident records, rooms and change history. The local web demo used Chrome and a separate JSON Server with synthetic records. The app changes are in draft PR #1.",
+      "th": "แอป Expo มีหน้าจัดการข้อมูลผู้พัก ห้องพัก และประวัติการแก้ไข เดโมบนเว็บรันผ่าน Chrome และเรียก JSON Server ที่ใช้ชุดข้อมูลสมมติแยกต่างหาก โค้ดแอปอยู่ใน Draft PR #1"
     },
     "problem": {
       "en": "Student and room records need consistent mobile views and reusable data-access helpers rather than isolated forms.",
@@ -1370,13 +1388,21 @@
           "en": "Expo export passed after adding the missing navigation dependency and correcting StudentList import case.",
           "th": "ส่งออกชุด JavaScript สำหรับ Android ผ่าน หลังเพิ่มไลบรารีนำทางที่ขาดและแก้ตัวพิมพ์ในชื่อไฟล์ StudentList"
         }
+      },
+      {
+        "name": "Expo Web with local JSON Server",
+        "status": "passed",
+        "detail": {
+          "en": "Verified the resident and room workflow in Chrome with synthetic records.",
+          "th": "ทดสอบขั้นตอนจัดการผู้พักและห้องพักผ่าน Chrome ด้วยข้อมูลสมมติ"
+        }
       }
     ],
     "challenges": [],
     "results": [
       {
-        "th": "มีโค้ดหน้าข้อมูลผู้พัก ห้องพัก และประวัติการแก้ไข เตรียมชุด JavaScript สำหรับ Android ได้แล้ว แต่ยังไม่ได้ทดสอบบนโทรศัพท์จริง",
-        "en": "The source includes resident, room and change-history screens. The Android JavaScript export passed; use on a physical phone has not been tested."
+        "en": "The Chrome demo verified login, adding, searching and editing a resident, viewing room B1-204 and checking in with synthetic records.",
+        "th": "เดโมบน Chrome ทดสอบเข้าสู่ระบบ เพิ่ม ค้นหา และแก้ไขข้อมูลผู้พัก ดูห้อง B1-204 และเช็กอินด้วยข้อมูลสมมติผ่าน"
       }
     ],
     "limitations": [
@@ -1389,8 +1415,8 @@
         "th": "หน้าเข้าสู่ระบบเป็นตัวอย่างฝั่งแอป ยังไม่ใช่ระบบยืนยันตัวตนสำหรับใช้งานจริง"
       },
       {
-        "en": "APK compilation, device use and live backend behavior are not verified.",
-        "th": "ยังไม่ได้สร้าง APK หรือทดสอบกับโทรศัพท์และเซิร์ฟเวอร์จริง"
+        "en": "Android APK and physical-device testing are pending. Browser results apply to the local demo API and synthetic records.",
+        "th": "ยังไม่ได้ทดสอบ APK หรืออุปกรณ์ Android จริง ผลบนเบราว์เซอร์ครอบคลุม API บนเครื่องและข้อมูลสมมติ"
       }
     ],
     "future": [
@@ -1440,8 +1466,8 @@
       }
     ],
     "evidenceNote": {
-      "en": "Based on inspected source and recorded migration results; screenshots and additional runtime evidence are supplied separately.",
-      "th": "อ้าง source ที่ตรวจและผล migration ที่บันทึกไว้ ส่วน screenshot และหลักฐาน runtime เพิ่มเติมแยกต่างหาก"
+      "en": "Source review and a separate local demo support the results above. Gallery captions describe the evidence shown.",
+      "th": "ผลด้านบนอ้างจากการตรวจโค้ดและเดโมที่รันบนเครื่อง คำบรรยายแต่ละภาพระบุสิ่งที่ทดสอบไว้"
     },
     "dateInfo": {
       "from": "2025-09-29",
@@ -1461,7 +1487,7 @@
     "githubUrl": "https://github.com/kanatip-k/project-mongodb",
     "demoUrl": null,
     "projectStatus": "Prototype / see README for validation limits",
-    "featured": false,
+    "featured": true,
     "visibility": "public",
     "isFork": false,
     "slug": "project-mongodb",
