@@ -54,6 +54,12 @@
   "navisworks-mcp": {
     "images": [
       {
+        "src": "/projects/navisworks-mcp/element-groups.png",
+        "caption": "NavisMCP Explorer grouped by element class. The counts come from a synthetic browser fixture for the public frontend.",
+        "captionTh": "หน้า NavisMCP Explorer แสดงจำนวนชิ้นส่วนแยกตามประเภท ตัวเลขมาจากข้อมูลจำลองที่ใช้กับหน้าเว็บเวอร์ชันสาธารณะ",
+        "demoData": true
+      },
+      {
         "src": "/projects/navisworks-mcp/screen-2026-11-07.png",
         "caption": "Original NavisMCP Explorer frontend with synthetic browser API fixtures; model extraction and backend integration were not tested.",
         "captionTh": "หน้าเว็บ NavisMCP Explorer ต้นฉบับ ใช้ข้อมูลจำลองสำหรับแสดงหน้าจอ ยังไม่ได้ทดสอบการดึงโมเดลหรือเชื่อม backend",
@@ -80,9 +86,15 @@
   "dorm": {
     "images": [
       {
-        "src": "/projects/dorm/demo-room.png",
-        "caption": "Room view in Expo Web with synthetic resident data served by the local API.",
-        "captionTh": "หน้าห้องพักบน Expo Web ใช้ข้อมูลผู้พักสมมติจาก API บนเครื่อง",
+        "src": "/projects/dorm/dorm-v2-rooms-desktop.png",
+        "caption": "Dormitory v2 on Expo Web. The desktop layout shows room availability by building and floor alongside the selected room. Demo mode uses synthetic resident data.",
+        "captionTh": "Dormitory v2 บน Expo Web มุมมองเดสก์ท็อปแสดงห้องว่างแยกตามอาคารและชั้น พร้อมรายละเอียดห้องที่เลือก โหมดเดโมใช้ข้อมูลผู้พักสมมติ",
+        "demoData": true
+      },
+      {
+        "src": "/projects/dorm/dorm-v2-room-mobile.png",
+        "caption": "Dormitory v2 in a mobile-width browser. Room B1-204 displays occupied and available beds using synthetic data.",
+        "captionTh": "Dormitory v2 บนเบราว์เซอร์ขนาดมือถือ หน้าห้อง B1-204 แสดงเตียงที่มีผู้พักและเตียงว่างด้วยข้อมูลสมมติ",
         "demoData": true
       }
     ]
